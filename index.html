@@ -1,80 +1,75 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>许其少年时 · tCo</title>
-  <meta name="description" content="tCo 作品《许其少年时》：序言与试读章节，附作品信息、封面图集与讨论串。">
-  <meta name="theme-color" content="#fdfdfd">
+  <title>许其少年时 · the Cover</title>
+  <meta name="description" content="《许其少年时》——the Cover 上的长篇连载：序言、章节、全文统计与读者评论。">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
-  <!-- Design tokens & base -->
+  <!-- 首屏门禁：组件挂载 + 网页字体加载完成前不绘制 .page，避免回退字体闪换与预渲染水印闪现 -->
+  <script>document.documentElement.classList.add('is-booting');</script>
+  <style>html.is-booting .page{visibility:hidden}</style>
+
+  <!-- Fonts & design tokens -->
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
-
-  <!-- Components -->
   <link rel="stylesheet" href="assets/css/navbar.css">
   <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/left-rail.css">
+  <link rel="stylesheet" href="assets/css/right-rail.css">
   <link rel="stylesheet" href="assets/css/article.css">
-  <link rel="stylesheet" href="assets/css/sidebar.css">
   <link rel="stylesheet" href="assets/css/comments.css">
-  <link rel="stylesheet" href="assets/css/toast.css">
-  <link rel="stylesheet" href="assets/css/modal.css">
-  <link rel="stylesheet" href="assets/css/gallery.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳到正文</a>
   <noscript><p class="noscript">本页由前端组件渲染，请启用 JavaScript 以查看《许其少年时》完整内容。</p></noscript>
 
-  <!-- 内联图标精灵占位：由 core/icons.js 在启动时注入 symbols -->
-  <svg id="icon-sprite" class="icon-sprite" aria-hidden="true" focusable="false"></svg>
-
-  <div class="page">
+  <div class="page" id="top">
     <header class="site-nav" data-component="navbar"></header>
 
-    <main class="content-shell" id="main-content" tabindex="-1">
-      <div class="content-main">
-        <div data-component="work-head"></div>
-        <div data-component="article"></div>
-        <div data-component="comments"></div>
-      </div>
+    <div class="content-shell">
+      <aside class="left-rail" data-component="left-rail" aria-label="阅读统计与章节导航"></aside>
 
-      <aside class="sidebar" aria-label="作品信息与封面">
-        <div data-component="info-card"></div>
+      <main class="content-main" id="main-content">
+        <article class="article-card card" data-component="article" aria-labelledby="work-title"></article>
+        <section class="comments" data-component="comments" aria-labelledby="comments-title"></section>
+      </main>
+
+      <aside class="right-rail" aria-label="作品信息">
+        <div data-component="contributor"></div>
         <div data-component="cover"></div>
+        <div data-component="stats-card"></div>
       </aside>
-    </main>
+    </div>
+
+    <footer class="site-footer" data-component="footer"></footer>
+
+    <img class="page-watermark" src="assets/images/watermark.svg" alt="" aria-hidden="true" width="1920" height="229">
   </div>
 
-  <!-- 全局反馈 -->
-  <div data-component="toast"></div>
-  <dialog class="modal" id="site-dialog" data-component="dialog"></dialog>
-  <div data-component="gallery"></div>
-
-  <!-- 核心工具 -->
+  <!-- Core -->
   <script src="assets/js/core/icons.js"></script>
   <script src="assets/js/core/ui.js"></script>
-
-  <!-- 数据 -->
+  <script src="assets/js/core/reading.js"></script>
+  <!-- Data -->
   <script src="assets/js/data/navigation.js"></script>
   <script src="assets/js/data/article.js"></script>
   <script src="assets/js/data/sidebar.js"></script>
   <script src="assets/js/data/comments.js"></script>
-
-  <!-- 组件 -->
-  <script src="assets/js/components/toast.js"></script>
-  <script src="assets/js/components/dialog.js"></script>
+  <!-- Components -->
   <script src="assets/js/components/navbar.js"></script>
-  <script src="assets/js/components/page-header.js"></script>
+  <script src="assets/js/components/left-rail.js"></script>
   <script src="assets/js/components/article.js"></script>
-  <script src="assets/js/components/info-card.js"></script>
+  <script src="assets/js/components/contributor.js"></script>
+  <script src="assets/js/components/stats-card.js"></script>
   <script src="assets/js/components/cover.js"></script>
-  <script src="assets/js/components/gallery.js"></script>
   <script src="assets/js/components/comments.js"></script>
-
-  <!-- 启动 -->
+  <script src="assets/js/components/footer.js"></script>
+  <!-- Boot -->
   <script src="assets/js/app.js"></script>
 </body>
 </html>

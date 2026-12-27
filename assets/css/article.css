@@ -1,185 +1,101 @@
 /* =========================================================
- * 阅读卡片
- * 1920 设计稿：x=324, y=276, 950 × 510, 圆角 24, 可见描边 1px #E5D3CB
- * 元信息栏高 36.5 + 1px 分隔线；正文 20.4 / 30，YueKaiZhen
+ * 阅读卡（950 × 1766，y=165..1931；导航顶 25 后整体上移 9）
+ * - 头部 159px + 1px 分隔线：作品标题 36px、署名 16px（相对卡内坐标见下）
+ * - 正文区：章节标题 32px「1. 序言」，正文 20.2 / 28px 悦楷真 Bold，共 37 行
  * ========================================================= */
 
+/* 阅读卡最小高度 753px = 工具栏下移 83 + 工具栏高 670（= 头部横线 159 + 本节统计 245 + 20 + 章节 329）：
+ * 再短的章节，卡片也足够容纳整个工具栏，第二节统计卡顶边始终与头部横线对齐、工具栏底边与卡底齐平；
+ * ≤1640px 工具栏改为顶部横向条，最小高度取消（responsive.css）。 */
 .article-card {
-  --article-pad-x: 30px;
-  --article-body-left: 116.25px;
-  --article-body-top: 199.9px;
-  --article-body-width: 714px;
   position: relative;
-  width: 950px; /* 9 栏实测宽度；12 栏轨道为 949.75，外扩 0.25 与设计稿像素对齐 */
-  max-width: none;
-  height: var(--size-article-h);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-ring);
-  color: var(--color-text-body);
+  width: var(--layout-main-width);
+  min-height: var(--layout-article-min-height);
 }
 
-/* ---------- 顶部元信息 ---------- */
-.article-meta {
+.article-head {
+  position: relative;
+  height: 159px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.article-title {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
-  height: 37px;
-  border-bottom: 1px solid var(--color-border);
+  top: 53.64px;
+  color: var(--color-text-strong);
+  font-family: var(--font-song);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-title);
+  text-align: center;
+}
+
+.article-byline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 126.9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 31.8px;
+  height: 22px;
   color: var(--color-text-meta);
   font-family: var(--font-song);
   font-size: var(--fs-ui);
-  font-weight: var(--fw-regular);
-  line-height: 1;
+  line-height: 22px;
 }
 
-.article-meta__item {
-  position: absolute;
-  top: 0.5px;
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  white-space: nowrap;
-}
-
-.article-meta__item > span {
-  position: relative;
-  top: 0.4px;
-}
-
-.article-meta__item--pages {
-  left: 31.8px;
-  gap: 14.5px;
-}
-
-.article-meta__item--time {
-  left: 387px;
-  gap: 11.5px;
-}
-
-.article-meta__item--stat {
-  left: 487px;
-  gap: 11.5px;
-}
-
-.article-meta__item--author {
-  right: 31px;
-  gap: 10.2px;
-}
-
-.article-meta__icon {
+.article-byline .icon {
+  width: 15.7px;
+  height: 17.1px;
   color: var(--color-icon-meta);
 }
 
-.article-meta__icon--book { width: 18.33px; height: 14px; }
-.article-meta__icon--clock { width: 18px; height: 18px; }
-.article-meta__icon--char { width: 14px; height: 18px; }
-.article-meta__icon--pen { width: 15.71px; height: 17.14px; }
-
-/* ---------- 章节内容 ---------- */
 .article-content {
-  position: absolute;
-  inset: 0;
+  padding: 65.9px 0 79.2px;
 }
 
 .article-heading {
-  position: absolute;
-  left: 81px;
-  top: 118.85px;
   display: flex;
-  align-items: flex-start;
-  gap: 18.5px;
-  height: var(--lh-section);
-}
-
-.article-heading__hash {
-  width: 17px;
-  height: 22.8px;
-  margin-top: 7.3px;
-  color: var(--color-text-meta);
-}
-
-.article-heading h2 {
+  align-items: baseline;
+  height: 40px;
+  margin: 0;
+  padding-left: 77.7px;
   color: var(--color-text-meta);
   font-family: var(--font-song);
-  font-size: var(--fs-section);
+  font-size: var(--fs-article-title);
   font-weight: var(--fw-regular);
-  line-height: var(--lh-section);
-  letter-spacing: 0;
-  white-space: nowrap;
+  line-height: var(--lh-article-title);
 }
 
-.article-body {
-  position: absolute;
-  left: var(--article-body-left);
-  top: var(--article-body-top);
-  width: var(--article-body-width);
+.article-heading__no {
+  flex: none;
+  width: 48.9px;
+}
+
+.article-prose {
+  margin-top: 49.9px;
+  padding-left: 128.5px;
+  width: 950px;
   color: var(--color-text-body);
   font-family: var(--font-kai);
   font-size: var(--fs-body);
   font-weight: var(--fw-bold);
   line-height: var(--lh-body);
-  letter-spacing: 0;
-  text-align: justify;
-  text-justify: inter-character;
 }
 
-/* 设计稿原始分行：逐行锁定，不允许自动换行 */
-.article-body--lines {
-  text-align: left;
+.article-prose p {
+  margin: 0 0 28px;
+  width: 690px;
 }
 
-.article-body__line {
-  display: block;
-  white-space: nowrap;
-}
-
-/* 其他试读章节：段落自动换行 */
-.article-body__para {
-  margin: 0 0 10px;
-  text-align: justify;
-}
-
-.article-body__para:last-child {
+.article-prose p:last-child {
   margin-bottom: 0;
 }
 
-/* ---------- 翻页按钮 ---------- */
-.article-pager {
-  position: absolute;
-  bottom: 0.5px;
-  display: grid;
-  place-items: center;
-  width: var(--size-control);
-  height: var(--size-control);
-  border-radius: var(--radius-circle);
-  color: var(--color-accent-soft);
-  transition: background var(--duration-fast) linear, transform var(--duration-fast) var(--ease-out),
-    opacity var(--duration-fast) linear;
-}
-
-.article-pager .icon {
-  width: 25px;
-  height: 25px;
-}
-
-.article-pager--prev { left: 21.5px; }
-.article-pager--next { right: 21.5px; }
-
-.article-pager:disabled {
-  opacity: 0.4;
-}
-
-.article-pager:not(:disabled):hover {
-  background: var(--color-hover-bg);
-}
-
-.article-pager:not(:disabled):active {
-  transform: scale(0.92);
-  background: var(--color-press-bg);
-}
-
-.article-pager:focus-visible {
-  outline-offset: 2px;
+.prose__line {
+  display: block;
 }

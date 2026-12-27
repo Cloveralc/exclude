@@ -1,179 +1,88 @@
 /**
- * 通用 UI 工具与事件总线
- * 依赖：core/icons.js（TCO.iconSymbols）
+ * 通用 UI 工具：转义、图标引用、图标精灵注入、进度环、本地存储
  */
 (function (TCO) {
   'use strict';
 
-  /* ---------- 极简事件总线：解耦跨组件状态同步 ---------- */
-  const listeners = new Map();
+  const ui = {};
 
-  TCO.bus = {
-    on(type, handler) {
-      if (!listeners.has(type)) listeners.set(type, new Set());
-      listeners.get(type).add(handler);
-      return function off() {
-        const set = listeners.get(type);
-        if (!set) return;
-        set.delete(handler);
-        if (!set.size) listeners.delete(type);
-      };
-    },
-    emit(type, detail) {
-      const set = listeners.get(type);
-      if (!set) return;
-      Array.from(set).forEach(function (handler) {
-        try {
-          handler(detail);
-        } catch (error) {
-          console.error('[tCo] 事件处理失败：' + type, error);
-        }
-      });
-    }
-  };
-
-  const ESCAPE_MAP = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  };
-
-  function escapeHTML(value) {
+  ui.esc = function (value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
-      return ESCAPE_MAP[ch];
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
-  }
+  };
 
-  const storage = {
-    get(key, fallback) {
+  ui.icon = function (name, extraClass) {
+    return (
+      '<svg class="icon' +
+      (extraClass ? ' ' + extraClass : '') +
+      '" aria-hidden="true" focusable="false"><use href="#icon-' +
+      ui.esc(name) +
+      '"></use></svg>'
+    );
+  };
+
+  ui.mountSprite = function () {
+    if (document.getElementById('icon-sprite')) return;
+    const symbols = Object.keys(TCO.iconSymbols || {})
+      .map(function (name) {
+        const item = TCO.iconSymbols[name];
+        return (
+          '<symbol id="icon-' + name + '" viewBox="' + item.viewBox + '">' + item.html + '</symbol>'
+        );
+      })
+      .join('');
+    const holder = document.createElement('div');
+    holder.innerHTML =
+      '<svg id="icon-sprite" class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      symbols +
+      '</svg>';
+    document.body.insertBefore(holder.firstChild, document.body.firstChild);
+  };
+
+  /**
+   * 线性进度环：底环 + 进度弧（从 12 点方向顺时针）
+   * @param {number} percent 0–100
+   * @param {number} size 外径 px
+   * @param {number} stroke 线宽 px
+   */
+  ui.ring = function (percent, size, stroke) {
+    const r = (size - stroke) / 2;
+    const c = size / 2;
+    const value = Math.max(0, Math.min(100, Number(percent) || 0));
+    return (
+      '<svg class="ring" width="' +
+      size +
+      '" height="' +
+      size +
+      '" viewBox="0 0 ' +
+      size +
+      ' ' +
+      size +
+      '" aria-hidden="true" focusable="false">' +
+      '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="var(--color-ring-track)" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="var(--color-ring-fill)" stroke-width="' + stroke + '" pathLength="100" stroke-dasharray="' + value + ' 100" transform="rotate(-90 ' + c + ' ' + c + ')"/>' +
+      '</svg>'
+    );
+  };
+
+  ui.storage = {
+    get: function (key, fallback) {
       try {
-        const raw = window.localStorage.getItem(key);
-        return raw === null ? fallback : JSON.parse(raw);
+        const raw = localStorage.getItem(key);
+        return raw == null ? fallback : JSON.parse(raw);
       } catch (error) {
         return fallback;
       }
     },
-    set(key, value) {
+    set: function (key, value) {
       try {
-        window.localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(key, JSON.stringify(value));
       } catch (error) {
-        /* 隐私模式或禁用存储时静默降级为内存态 */
+        /* 隐私模式或禁用存储时忽略 */
       }
     }
   };
 
-  function prefersReducedMotion() {
-    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
-
-  function formatDate(date) {
-    const d = date instanceof Date ? date : new Date(date);
-    const pad = function (n) {
-      return String(n).padStart(2, '0');
-    };
-    return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate());
-  }
-
-  /** 复制文本：优先 Clipboard API，失败时退回隐藏 textarea + execCommand */
-  function copyText(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      return navigator.clipboard.writeText(text).then(
-        function () {
-          return true;
-        },
-        function () {
-          return legacyCopy(text);
-        }
-      );
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  function legacyCopy(text) {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.setAttribute('aria-hidden', 'true');
-    area.style.position = 'fixed';
-    area.style.top = '-1000px';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    const selection = document.getSelection();
-    const previousRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-    area.select();
-    let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch (error) {
-      ok = false;
-    }
-    area.remove();
-    if (previousRange && selection) {
-      selection.removeAllRanges();
-      selection.addRange(previousRange);
-    }
-    return ok;
-  }
-
-  /**
-   * 生成图标引用
-   * @param {string} name  icons.js 中的 symbol 名称（不含 i- 前缀）
-   * @param {string} [className] 追加类名
-   */
-  function icon(name, className) {
-    return (
-      '<svg class="icon' +
-      (className ? ' ' + className : '') +
-      '" aria-hidden="true" focusable="false"><use href="#i-' +
-      escapeHTML(name) +
-      '"></use></svg>'
-    );
-  }
-
-  /** 将 icons.js 中的矢量数据注入页面内联 sprite */
-  function mountIcons() {
-    const sprite = document.getElementById('icon-sprite');
-    if (!sprite || sprite.childElementCount > 0) return;
-    const symbols = TCO.iconSymbols || {};
-    sprite.innerHTML = Object.keys(symbols)
-      .map(function (name) {
-        return (
-          '<symbol id="i-' +
-          name +
-          '" viewBox="' +
-          symbols[name].viewBox +
-          '">' +
-          symbols[name].html +
-          '</symbol>'
-        );
-      })
-      .join('');
-  }
-
-  TCO.ui = {
-    icon: icon,
-    mountIcons: mountIcons,
-    esc: escapeHTML,
-    copyText: copyText,
-    prefersReducedMotion: prefersReducedMotion,
-    storage: storage,
-    formatDate: formatDate,
-    pad2: function (n) {
-      return String(n).padStart(2, '0');
-    },
-    /** 事件委托：在容器上监听某类选择器 */
-    delegate(root, selector, type, handler) {
-      if (!root) return function () {};
-      const listener = function (event) {
-        const target = event.target.closest ? event.target.closest(selector) : null;
-        if (target && root.contains(target)) handler(event, target);
-      };
-      root.addEventListener(type, listener);
-      return function () {
-        root.removeEventListener(type, listener);
-      };
-    }
-  };
+  TCO.ui = ui;
 })(window.TCO = window.TCO || {});

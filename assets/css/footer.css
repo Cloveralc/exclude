@@ -1,0 +1,169 @@
+/* =========================================================
+ * 页脚玻璃面板：距最后一条评论 260px，左/右/下 54.5px；1811 × 422（圆角 23.5，普通圆角）
+ * - 背景 rgba(253,253,253,.8) + backdrop blur 6px + 1px 描边
+ * - 品牌 the Cover 28 与 MITNC 20 均为 Fustat（font-latin 变量，已加载 Fustat-Latin.woff2）
+ * - 简介 / 版权 / 致谢 / 栏目标题 / 链接为 FZFW 古典宋；简介固定两行不折行
+ * ========================================================= */
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  width: var(--size-footer-w);
+  margin: var(--layout-footer-gap) auto 0; /* 上（距最后一条评论）260px；左/右 54.5px；下 54.5px 由 .page padding-bottom 提供 */
+}
+
+.footer-card {
+  position: relative;
+  width: 100%;
+  height: var(--size-footer-h);
+  border-radius: var(--radius-footer);
+  background: var(--color-surface-glass);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- 品牌 ---------- */
+.footer-brand__logo {
+  position: absolute;
+  left: 107.5px;
+  top: 53.5px;
+  width: 36px;
+  height: 36px;
+  color: var(--color-link);
+}
+
+.footer-brand__logo .icon {
+  width: 36px;
+  height: 36px;
+}
+
+.footer-brand__name {
+  position: absolute;
+  left: 175.2px;
+  top: 55.3px;
+  color: var(--color-link);
+  font-family: var(--font-latin);
+  font-size: var(--fs-footer-brand);
+  font-weight: 550;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+/* ---------- 简介 / 版权 ---------- */
+.footer-desc {
+  position: absolute;
+  left: 160.2px;
+  top: 165.7px;
+  color: var(--color-accent-soft);
+  font-family: var(--font-nav);
+  font-size: var(--fs-footer-link);
+  line-height: 31px;
+  white-space: nowrap; /* 原稿固定两行，不因容器宽度折出第三行 */
+}
+
+.footer-desc__line {
+  display: block;
+}
+
+.footer-copy {
+  position: absolute;
+  left: 110.6px;
+  top: 357.6px;
+  color: var(--color-text-meta);
+  font-family: var(--font-nav);
+  font-size: var(--fs-footer-note);
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+
+/* ---------- 四组栏目 ---------- */
+.footer-col {
+  position: absolute;
+  top: 49.3px;
+}
+
+.footer-col--archive { left: 594.8px; }
+.footer-col--program { left: 919.8px; }
+.footer-col--academic { left: 1243.9px; }
+.footer-col--about { left: 1564.7px; }
+
+.footer-col__title {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  margin: 0;
+  color: var(--color-accent-soft);
+  font-family: var(--font-nav);
+  font-size: var(--fs-footer-title);
+  font-weight: var(--fw-regular);
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.footer-col__title .icon {
+  flex: none;
+  color: var(--color-accent-soft);
+}
+
+.footer-col--archive .footer-col__title .icon { width: 19.5px; height: 19.5px; margin-right: 11px; }
+.footer-col--program .footer-col__title .icon { width: 20.6px; height: 22.7px; margin-right: 8.6px; }
+.footer-col--academic .footer-col__title .icon { width: 15.2px; height: 22.8px; margin-right: 13.2px; }
+.footer-col--about .footer-col__title .icon { width: 22.8px; height: 21.7px; margin-right: 8.8px; }
+
+.footer-col__list {
+  display: flex;
+  flex-direction: column;
+  gap: 32.5px;
+  margin-top: 36.9px;
+  color: var(--color-link);
+  font-family: var(--font-nav);
+  font-size: var(--fs-footer-link);
+  line-height: var(--lh-footer-link);
+  white-space: nowrap;
+}
+
+.footer-col--archive .footer-col__list { padding-left: 30.5px; }
+.footer-col--program .footer-col__list { padding-left: 30.2px; }
+.footer-col--academic .footer-col__list { padding-left: 28.4px; }
+.footer-col--about .footer-col__list { padding-left: 31.6px; }
+
+/* ---------- 底部：MITNC 徽标 + 致谢 ---------- */
+.footer-bottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.footer-badge {
+  position: absolute;
+  left: 1110.5px;
+  top: 356.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 29px;
+  border: 1px solid var(--color-badge-cream-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-badge-cream-bg);
+  color: var(--color-badge-cream-text);
+  font-family: var(--font-latin);
+  font-size: var(--fs-footer-note);
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  pointer-events: auto;
+}
+
+.footer-thanks {
+  position: absolute;
+  left: 1228.2px;
+  top: 355.7px;
+  color: var(--color-text-meta);
+  font-family: var(--font-nav);
+  font-size: var(--fs-footer-link);
+  line-height: 31px;
+  white-space: nowrap;
+}

@@ -1,167 +1,42 @@
 /* =========================================================
- * 页面骨架：12 栏栅格 + 作品标题区 + 操作按钮
- * 1920 设计稿：容器 1273 居中（x≈324），12 栏 / 栏距 20；主栏跨 9 栏（≈950），侧栏跨 3 栏（≈303）
+ * 页面骨架：宽屏 12 栏栅格 + 左侧阅读轨 + 右栏
+ * 1920 设计稿：
+ *   12 栏容器 1273（x≈324..1597），栏距 20，主栏跨 9 栏（950），右栏跨 3 栏（303）
+ *   左侧阅读轨 142 宽，挂载在 12 栏容器左侧 20px 处（x=162）
  * ========================================================= */
 
 .content-shell {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(var(--layout-grid-columns), minmax(0, 1fr));
   column-gap: var(--layout-column-gap);
   align-items: start;
   width: var(--layout-shell-width);
-  max-width: calc(100% - 48px);
   margin: var(--layout-shell-top) auto 0;
-  padding-bottom: var(--space-10);
-}
-
-.content-shell:focus-visible {
-  outline: none;
 }
 
 .content-main {
   grid-column: 1 / span var(--layout-main-span);
-  width: 950px; /* 与 9 栏实测宽度对齐，避免 0.25px 子像素偏移 */
+  display: flex;
+  flex-direction: column;
+  width: var(--layout-main-width);
   min-width: 0;
 }
 
-/* ---------- 作品标题 + 操作 ---------- */
-.work-head {
+.right-rail {
+  grid-column: calc(var(--layout-main-span) + 1) / span var(--layout-sidebar-span);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  top: 1px;
-  height: var(--size-control);
-  margin-top: 0;
-  margin-bottom: 21px;
-}
-
-.work-head__title {
-  display: flex;
-  align-items: center;
-  gap: 21px;
-  padding-left: 41px;
-  min-width: 0;
-}
-
-.work-head__hash {
-  width: 17px;
-  height: 22.8px;
-  position: relative;
-  top: -1px;
-  margin-top: -2px;
-  color: var(--color-text-meta);
-}
-
-.work-head__title h1 {
-  color: var(--color-text-strong);
-  font-family: var(--font-song);
-  font-size: var(--fs-hero);
-  font-weight: var(--fw-regular);
-  line-height: 1;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-
-.work-actions {
-  display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--space-5);
-  flex: none;
+  width: var(--layout-sidebar-width);
+  margin-left: 0.5px; /* 补偿 12 栏小数轨宽，与设计稿 x=1294 对齐 */
+  min-width: 0;
 }
 
-.action-pill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 108px;
-  height: var(--size-control);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-ring);
-}
-
-.action-btn,
-.action-circle {
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-circle);
-  color: var(--color-icon);
-  transition: background var(--duration-fast) linear, color var(--duration-fast) linear,
-    transform var(--duration-fast) var(--ease-out);
-}
-
-.action-btn {
-  width: 40px;
-  height: 40px;
-}
-
-.action-btn .icon {
-  width: 20px;
-  height: 20px;
-}
-
-.action-btn--share .icon {
-  width: 17.5px;
-  height: 19px;
-}
-
-.action-circle {
-  position: relative;
-  flex: none;
-  width: var(--size-control);
-  height: var(--size-control);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-ring);
-}
-
-.action-circle .icon {
-  width: 20px;
-  height: 20px;
-}
-
-.action-btn:hover,
-.action-circle:hover {
-  background: var(--color-hover-bg);
-  color: var(--color-text-accent);
-}
-
-.action-btn:active,
-.action-circle:active {
-  transform: scale(0.93);
-  background: var(--color-press-bg);
-}
-
-.action-btn[aria-pressed="true"],
-.action-circle[aria-pressed="true"] {
-  color: var(--color-text-accent);
-}
-
-/* 状态图标切换：默认显示 idle，按下显示 active */
-.action-btn__active {
-  display: none;
-}
-
-.action-btn__idle,
-.action-btn__active {
-  place-items: center;
-}
-
-.action-btn__idle .icon,
-.action-btn__active .icon {
-  display: block;
-}
-
-[aria-pressed="true"] > .action-btn__idle {
-  display: none;
-}
-
-[aria-pressed="true"] > .action-btn__active {
-  display: block;
-}
-
-.action-btn__active .icon {
-  width: 20px;
-  height: 20px;
+/* 页脚玻璃面板：距最后一条评论 260px，左/右 54.5px；下留白由 .page 的 padding-bottom（54.5px）提供，
+ * 水印贴齐页面底部、位于页脚下方。 */
+.site-footer {
+  width: var(--size-footer-w);
+  margin: var(--layout-footer-gap) auto 0;
 }

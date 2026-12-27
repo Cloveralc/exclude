@@ -1,0 +1,324 @@
+/* =========================================================
+ * 右栏：贡献者卡（303×62）+ 全文统计卡（303×393）+ 封面叠层卡（303×428，叠层右探 24px）
+ * 1920 设计稿：x=1294；y=165 / 247 / 660（导航顶 25 后整体上移 9），卡间距 20
+ * ========================================================= */
+
+/* ---------- 贡献者 ---------- */
+.contributor-card {
+  position: relative;
+  height: 62px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-label);
+  line-height: var(--lh-ui);
+}
+
+.contributor-card > .icon {
+  position: absolute;
+  left: 18px;
+  top: 21px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-icon);
+}
+
+.contributor-card__label {
+  position: absolute;
+  left: 52px;
+  top: 20.35px;
+  line-height: 22px;
+}
+
+.contributor-card__avatar {
+  position: absolute;
+  left: 172.2px;
+  top: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-circle);
+  object-fit: fill;
+}
+
+.contributor-card__name {
+  position: absolute;
+  left: 211.1px;
+  top: 20.3px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+/* ---------- 全文统计 ---------- */
+.stats-card {
+  position: relative;
+  height: 393px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-label);
+  line-height: var(--lh-ui);
+}
+
+.stats-card__title {
+  position: absolute;
+  left: 21.8px;
+  right: 15.5px;
+  top: 16.6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-song);
+  font-size: var(--fs-stats-title);
+  font-weight: var(--fw-regular);
+  line-height: 26px;
+}
+
+.stats-card__title > .icon {
+  width: 16.3px;
+  height: 23.3px;
+  color: var(--color-icon);
+}
+
+.stats-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  margin: 0;
+}
+
+.stats-extra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 311px;
+}
+
+.stats-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  column-gap: 15px;
+  height: 36.6px;
+  padding: 0 24px 0 26px;
+}
+
+.stats-row__icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--color-icon);
+}
+
+.stats-row__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.stats-row__label {
+  flex: 1;
+  margin: 0;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.stats-row__value {
+  margin: 0;
+  line-height: 22px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-row--progress {
+  height: 35.6px;
+}
+
+.stats-row--progress .stats-row__value {
+  color: var(--color-text-meta);
+}
+
+/* 进度环进入文档流紧随数值左侧：100.0% 时自动左移，不与数值重叠 */
+.stats-row__ring {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.stats-row__ring .ring {
+  display: block;
+}
+
+/* ---------- 封面叠层 ---------- */
+.cover-stack {
+  position: relative;
+  width: var(--size-cover-card);
+  height: 428px;
+}
+
+.cover-stack__layer {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: var(--size-cover-card);
+  height: 428px;
+}
+
+.cover-stack__layer--back2 {
+  left: 24px;
+  z-index: 0;
+}
+
+.cover-stack__layer--back1 {
+  left: 12px;
+  z-index: 1;
+}
+
+.cover-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: var(--size-cover-card);
+  height: 428px;
+}
+
+.cover-card__media {
+  position: absolute;
+  left: 24px;
+  top: 12px;
+  width: var(--size-cover-photo-w);
+  height: var(--size-cover-photo-h);
+  overflow: hidden;
+  border-radius: var(--radius-thumb);
+  corner-shape: var(--corner-shape);
+  background: var(--color-ring-track);
+}
+
+.cover-card__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+/* 第一张：按设计稿原图缩放与偏移裁切 */
+.cover-card__img--source {
+  left: -20.38px;
+  top: -16.65px;
+  width: 294.587px;
+  height: 386.333px;
+  max-width: none;
+  object-fit: fill;
+}
+
+/* 头像框与封面照片贴齐：上缘与照片上缘（12px）对齐，左缘按原稿外探照片 11.3px（12.7px） */
+.cover-card__avatar {
+  position: absolute;
+  left: var(--cover-avatar-left);
+  top: var(--cover-avatar-top);
+  z-index: 4;
+  display: block;
+  width: 39px;
+  height: 39px;
+  overflow: hidden;
+  border-radius: var(--radius-circle);
+  background: var(--color-surface);
+}
+
+.cover-card__avatar img {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 42px;
+  max-width: none;
+  height: 43px;
+  object-fit: fill;
+}
+
+.cover-card__avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-circle);
+  pointer-events: none;
+}
+
+.cover-card__badge {
+  position: absolute;
+  left: 223.5px;
+  top: 328.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 17px;
+  border: 1px solid var(--color-badge-border);
+  border-radius: var(--radius-badge);
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  font-family: var(--font-song);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  -webkit-backdrop-filter: blur(7.9px);
+  backdrop-filter: blur(7.9px);
+}
+
+.cover-card__expand {
+  position: absolute;
+  left: 8.5px;
+  top: 320.5px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--color-badge-border);
+  border-radius: var(--radius-badge-box);
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  -webkit-backdrop-filter: blur(7.9px);
+  backdrop-filter: blur(7.9px);
+}
+
+.cover-card__expand .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.cover-card__label {
+  position: absolute;
+  left: var(--cover-caption-inset);
+  top: 390.9px;
+  color: var(--color-text-caption);
+  font-size: var(--fs-ui);
+  line-height: 22px;
+}
+
+.cover-card__title {
+  position: absolute;
+  left: 64.5px;
+  top: 390.9px;
+  color: var(--color-text-accent);
+  font-size: var(--fs-ui);
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.cover-card__next {
+  position: absolute;
+  left: 249.7px;
+  top: 388.5px;
+  width: 26.5px;
+  height: 25px;
+  color: var(--color-accent-soft);
+}
+
+.cover-card__next .icon {
+  width: 26.5px;
+  height: 25px;
+}

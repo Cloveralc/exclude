@@ -1,7 +1,8 @@
 /**
  * 评论数据
- * 初始三条：第一条为设计稿展示评论，其余两条藏在叠层中，用于「下一条评论」轮换。
- * emojiAsset 为设计稿内嵌的 160 × 160 PNG，命中时按原图渲染。
+ * - 主评论为设计稿展示的卡片，背后两层为叠层装饰。
+ * - 回复串：同一作者对 @pixes 的两条回复。
+ * - 底部为回复编辑卡（设计稿中带有草稿文案与「回复：@pickaxe666」状态）。
  */
 (function (TCO) {
   'use strict';
@@ -13,34 +14,40 @@
     emojiAsset: {
       '😍': 'assets/images/emoji-love.png'
     },
-    items: [
+    main: {
+      id: 'c-001',
+      author: 'pickaxe666',
+      avatar: 'assets/images/avatar.jpg',
+      likes: 237,
+      liked: false,
+      date: '2026/11/28',
+      text: '楼主加油更新，真的好好看！！！',
+      emoji: '😍'
+    },
+    replies: [
       {
-        id: 'c-001',
+        id: 'r-001',
         author: 'pickaxe666',
+        replyTo: '@pixes',
         likes: 237,
         liked: false,
-        date: '2026/11/25',
-        text: '楼主加油更新，真的好好看！！！',
-        emoji: '😍'
+        date: '2026/11/28',
+        text: '确实是！我也这么觉得！'
       },
       {
-        id: 'c-002',
-        author: '晚风抄写员',
-        likes: 64,
+        id: 'r-002',
+        author: 'pickaxe666',
+        replyTo: '@pixes',
+        likes: 237,
         liked: false,
-        date: '2026/11/24',
-        text: '写作业的侧脸太温柔了，等你的下一章。',
-        emoji: '🌙'
-      },
-      {
-        id: 'c-003',
-        author: '小满',
-        likes: 118,
-        liked: false,
-        date: '2026/11/23',
-        text: '“一晃已经过去了好几年”，看到这里忽然有点想哭。',
-        emoji: '🥹'
+        date: '2026/11/28',
+        text: '+1'
       }
-    ]
+    ],
+    draft: {
+      avatar: 'assets/images/avatar.jpg',
+      replyTo: '@pickaxe666',
+      text: '我觉得你们简直说得太对了，我直接愿意举双手支持你们！昨天我刚看了这篇文章，差点哭了！！！'
+    }
   };
 })(window.TCO = window.TCO || {});

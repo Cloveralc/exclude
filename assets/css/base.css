@@ -1,5 +1,7 @@
 /* =========================================================
  * Base / Reset / Accessibility primitives
+ * 说明：设计稿未定义 hover / focus 视觉，按需求不添加任何自定义 hover / focus 样式；
+ * 键盘操作仍保留浏览器原生焦点行为（不做 outline: none 抹除）。
  * ========================================================= */
 
 *,
@@ -39,6 +41,13 @@ blockquote {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 ul,
 ol {
   margin: 0;
@@ -74,7 +83,7 @@ button {
 }
 
 button:disabled {
-  cursor: not-allowed;
+  cursor: default;
 }
 
 a {
@@ -84,16 +93,6 @@ a {
 
 [hidden] {
   display: none !important;
-}
-
-/* ---------- Focus：仅键盘可见，深棕环在浅底对比充足 ---------- */
-:focus {
-  outline: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
 }
 
 /* ---------- Icon system ---------- */
@@ -126,33 +125,24 @@ a {
   border: 0 !important;
 }
 
-.skip-link {
-  position: fixed;
-  top: var(--space-3);
-  left: var(--space-3);
-  z-index: var(--z-toast);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-pill);
-  background: var(--color-toast-bg);
-  color: var(--color-toast-text);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
-  transform: translateY(-160%);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.skip-link:focus-visible {
-  transform: translateY(0);
-  outline-color: var(--color-focus);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 2px var(--color-surface);
-}
-
-/* 卡片通用表面：1px 内描边不占布局，子元素坐标与设计稿外框一致（Figma 2px 居中描边经遮罩后可见 1px） */
-.surface {
+/* 卡片通用表面：1px 描边 + 32px 圆角 + 60% corner smoothing（Figma 膨胀矩形）
+ * 描边用 ::after 叠加，不占据布局，子元素坐标与设计稿外框直接对应。 */
+.card {
+  position: relative;
   background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-ring);
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: var(--stroke-card) solid var(--color-border);
+  border-radius: inherit;
+  corner-shape: var(--corner-shape);
+  pointer-events: none;
 }
 
 .noscript {
@@ -165,11 +155,34 @@ a {
   text-align: center;
 }
 
+/* 首屏门禁（html.is-booting 由 index.html 头部内联脚本加上，app.js 在字体就绪后移除）：
+ * 组件尚未挂载 / 网页字体尚未就绪时整页隐藏，只保留白色背景，
+ * 避免出现「回退字体先显示再换字」和「组件未渲染时水印出现在首屏底部」的闪烁。 */
+html.is-booting .page {
+  visibility: hidden;
+}
+
 .page {
   position: relative;
   min-height: 100vh;
-  padding-bottom: var(--layout-scroll-tail);
+  padding-bottom: var(--layout-footer-inset); /* 页脚下方 54.5px 留白计入页面高度，水印贴齐页面底边 */
   overflow-x: clip;
+}
+
+/* 底部装饰水印："Together We Build" 弧线文字。
+ * SVG 画布取设计稿页面底部可见区域（viewBox 0 3177.69 1920 229.31，即原稿 1920×3407
+ * 的最下 229.31px），宽度跟随视口等比缩放、底边贴齐页面底部，页脚压在它上方；
+ * 弧线下半段按设计稿被画框底部裁切，与页脚参考图一致。 */
+.page-watermark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
 }
 
 ::selection {
@@ -178,10 +191,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:focus-within {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

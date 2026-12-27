@@ -1,10 +1,10 @@
 /* =========================================================
  * 顶部胶囊导航
- * 1920 设计稿：x=162, y=34, 1596 × 60, 圆角 30, 可见描边 1px #DAB39E
+ * 1920 设计稿：x=162, y=25（距页面顶部 25px）, 1596 × 60, 圆角 30, 可见描边 1px #DAB39E
  * 滚动行为（JS 切换状态）：
  * - .is-floating：页面已离开顶部 → 胶囊变毛玻璃、顶部背景出现模糊带
- * - 展开：胶囊由收起长度展开到整条宽度（--nav-reveal-content-delay 后内容淡入，避免文字被胶囊裁切）
- * - .is-hidden：收起按展开的逆序：内容先淡出 → 胶囊由整条缩回短胶囊 → 短胶囊上移离场
+ * - 展开：胶囊由收起长度展开到整条宽度（--nav-reveal-content-delay 后内容淡入）
+ * - .is-hidden：收起按展开的逆序：内容先淡出 → 胶囊缩回短胶囊 → 短胶囊上移离场
  * ========================================================= */
 
 .site-nav {
@@ -13,7 +13,7 @@
   top: var(--nav-inset-top);
   z-index: var(--z-nav);
   width: min(var(--layout-nav-width), calc(100% - 48px));
-  margin: var(--nav-inset-top) auto 0;
+  margin: var(--layout-nav-top) auto 0;
 }
 
 /* 导航所在顶部背景的模糊带：位于胶囊之后，底部渐隐，仅滚动后显示 */
@@ -68,7 +68,6 @@
 
 .site-nav.is-hidden .navbar {
   transform: translateY(calc(-100% - var(--nav-inset-top) - var(--space-8)));
-  /* 等胶囊先缩回短胶囊，再上移离场：与展开互为逆序 */
   transition: transform var(--duration-nav-hide) var(--ease-spring) var(--nav-hide-slide-delay);
 }
 
@@ -100,7 +99,6 @@
 
 .site-nav.is-hidden .navbar__capsule {
   width: var(--nav-capsule-collapsed);
-  /* 内容淡出后再开始缩短，避免收缩过程裁切到 Log in 等右侧内容 */
   transition: width var(--duration-nav) var(--ease-spring) var(--nav-collapse-delay),
     background var(--duration-base) linear,
     box-shadow var(--duration-base) linear;
@@ -113,7 +111,6 @@
   width: var(--nav-inner-width, 100%);
   height: 100%;
   opacity: 1;
-  /* 展开：等胶囊基本铺满后再淡入，内容不会在胶囊变宽途中露在裁切边缘外 */
   transition: opacity 180ms linear var(--nav-reveal-content-delay),
     filter 300ms linear var(--nav-reveal-content-delay);
 }
@@ -121,7 +118,6 @@
 .site-nav.is-hidden .navbar__inner {
   opacity: 0;
   filter: blur(5px);
-  /* 收起：先快速淡出，随后胶囊才开始缩回 */
   transition: opacity 90ms linear, filter 90ms linear;
 }
 
@@ -134,10 +130,10 @@
   }
 }
 
-/* Logo */
+/* Logo（设计稿位于 x=198，导航内 left 36 / top 16，28 × 28） */
 .navbar__logo {
   position: absolute;
-  left: 40px;
+  left: 36px;
   top: 16px;
   display: grid;
   place-items: center;
@@ -145,17 +141,11 @@
   height: 28px;
   border-radius: var(--radius-circle);
   color: var(--color-accent-soft);
-  transition: transform var(--duration-base) var(--ease-out), color var(--duration-fast) linear;
 }
 
 .navbar__logo .icon {
   width: 28px;
   height: 28px;
-}
-
-.navbar__logo:hover {
-  color: var(--color-accent-line);
-  transform: rotate(-8deg);
 }
 
 /* 主导航：四个栏目起始位置来自原稿 */
@@ -184,19 +174,18 @@
   border-radius: var(--radius-pill);
   color: var(--color-nav);
   white-space: nowrap;
-  transition: color var(--duration-fast) linear;
 }
 
 .navbar__link > span {
   position: relative;
 }
 
-.navbar__item:nth-child(1) .navbar__link { gap: 10.9px; }
+.navbar__item:nth-child(1) .navbar__link { gap: 11.9px; }
 .navbar__item:nth-child(2) .navbar__link { gap: 9.4px; }
-.navbar__item:nth-child(3) .navbar__link { gap: 12.9px; }
-.navbar__item:nth-child(4) .navbar__link { gap: 8.9px; }
+.navbar__item:nth-child(3) .navbar__link { gap: 13.9px; }
+.navbar__item:nth-child(4) .navbar__link { gap: 9.9px; }
 
-.navbar__item:nth-child(1) .navbar__link > span { top: 0.5px; }
+.navbar__item:nth-child(1) .navbar__link > span { top: -0.5px; }
 .navbar__item:nth-child(2) .navbar__link > span { top: 2px; }
 .navbar__item:nth-child(3) .navbar__link > span { top: 2px; }
 .navbar__item:nth-child(4) .navbar__link > span { top: 2px; }
@@ -206,28 +195,14 @@
 .navbar__item:nth-child(3) .navbar__link .icon { width: 14px; height: 21px; }
 .navbar__item:nth-child(4) .navbar__link .icon { width: 21px; height: 20px; }
 
-.navbar__link:hover {
-  color: var(--color-nav-hover);
-}
-
-.navbar__link:hover span {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-
-.navbar__link:focus-visible {
-  outline-offset: 4px;
-}
-
-/* 右侧：登录 + 两枚四叶草 */
+/* 右侧：Log in + 一枚四叶草（新设计稿只保留一枚） */
 .navbar__right {
   position: absolute;
-  right: 40px;
+  right: 36px;
   top: 0;
   display: flex;
   align-items: center;
-  gap: 33px;
+  gap: 37px;
   height: 100%;
 }
 
@@ -244,16 +219,12 @@
   line-height: 1;
   margin-right: -3px;
   white-space: nowrap;
-  transition: color var(--duration-fast) linear;
 }
 
 .navbar__login > span {
   position: relative;
   top: 2px;
   display: inline-block;
-  max-width: 132px;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .navbar__login .icon {
@@ -261,14 +232,6 @@
   top: 1px;
   width: 16px;
   height: 20px;
-}
-
-.navbar__login:hover {
-  color: var(--color-nav-hover);
-}
-
-.navbar__login:focus-visible {
-  outline-offset: 2px;
 }
 
 .navbar__flower {
@@ -292,18 +255,11 @@
   height: 40px;
   border-radius: var(--radius-circle);
   color: var(--color-nav);
-  transition: background var(--duration-fast) linear, color var(--duration-fast) linear;
 }
 
 .navbar__toggle .icon {
   width: 20px;
   height: 20px;
-}
-
-.navbar__toggle:hover,
-.navbar.is-menu-open .navbar__toggle {
-  background: var(--color-hover-bg);
-  color: var(--color-nav-hover);
 }
 
 /* 抽屉（窄屏） */
@@ -349,7 +305,6 @@
   border-radius: var(--radius-drawer-item);
   color: var(--color-nav);
   text-align: left;
-  transition: background var(--duration-fast) linear, color var(--duration-fast) linear;
 }
 
 .navbar-drawer__link .icon {
@@ -367,17 +322,6 @@
 .navbar-drawer__login .icon {
   width: 16px;
   height: 20px;
-}
-
-.navbar-drawer__link:hover,
-.navbar-drawer__login:hover {
-  background: var(--color-hover-bg);
-  color: var(--color-nav-hover);
-}
-
-.navbar-drawer__link:focus-visible,
-.navbar-drawer__login:focus-visible {
-  outline-offset: -2px;
 }
 
 @keyframes navbar-fade-in {
