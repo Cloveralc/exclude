@@ -49,8 +49,8 @@
       data.chapters.map(function (chapter, index) {
         return (
           '<li><button class="chapter-item' + (index === 0 ? ' is-current' : '') + '" type="button" data-chapter="' + index + '">' +
-          '<span class="chapter-item__no">' + chapter.no + '.</span>' +
-          '<span class="chapter-item__title">' + ui.esc(chapter.listTitle) + '</span>' +
+          '<span class="chapter-item__no">' + ui.esc(chapter.no || '') + '</span>' +
+          '<span class="chapter-item__title">' + ui.esc(chapter.listTitle || '') + '</span>' +
           '</button></li>'
         );
       }).join('') +
@@ -63,7 +63,7 @@
       '</button>' +
       '<form class="chapter-search__form" data-role="jump-form" hidden>' +
       '<label class="sr-only" for="chapter-jump-input">跳转到章节序号</label>' +
-      '<input class="chapter-search__input" id="chapter-jump-input" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="章节 1–6">' +
+      '<input class="chapter-search__input" id="chapter-jump-input" type="text" inputmode="numeric" autocomplete="off" maxlength="' + String(data.chapters.length).length + '" placeholder="章节 1–' + data.chapters.length + '">' +
       '<button class="sr-only" type="submit">跳转</button>' +
       '</form>' +
       '</div>' +
@@ -141,6 +141,15 @@
       });
       prevBtn.disabled = index <= 0;
       nextBtn.disabled = index >= data.chapters.length - 1;
+      // 章节列表可滚动：把当前章节滚到可视区中部（首/尾自动收敛）
+      const activeItem = list.querySelector('.chapter-item.is-current');
+      if (activeItem) {
+        const listRect = list.getBoundingClientRect();
+        const itemRect = activeItem.getBoundingClientRect();
+        const delta = (itemRect.top - listRect.top) - (list.clientHeight / 2 - itemRect.height / 2);
+        const max = Math.max(0, list.scrollHeight - list.clientHeight);
+        list.scrollTop = Math.max(0, Math.min(max, list.scrollTop + delta));
+      }
     }
 
     list.addEventListener('click', function (event) {

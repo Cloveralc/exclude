@@ -8,6 +8,9 @@
 
   TCO.data = TCO.data || {};
 
+  // 总字数 / 总节数取自当前载入的小说原文（data/article.js 在 sidebar.js 之前解析完成）
+  const article = TCO.data.article || { totalChars: 0, totalPages: 0 };
+
   TCO.data.sidebar = {
     contributor: {
       label: '贡献者',
@@ -18,8 +21,8 @@
     stats: {
       title: '全文统计',
       rows: [
-        { icon: 'stats-sections', label: '总字数', value: '168,273' },
-        { icon: 'stats-favorites', label: '总节数', value: '56' },
+        { icon: 'stats-sections', label: '总字数', value: Number(article.totalChars || 0).toLocaleString('en-US') },
+        { icon: 'stats-favorites', label: '总节数', value: String(article.totalPages || 0) },
         { icon: 'stats-threads', label: '收藏数', value: '345', key: 'favorites' },
         { icon: 'stats-media', label: '讨论串', value: '234' },
         { icon: 'stats-play', label: '媒体数', value: '25' },

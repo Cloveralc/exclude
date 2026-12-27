@@ -178,9 +178,16 @@
   top: 52.4px;
   width: 142px;
   height: 176.4px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto; /* 整本小说分节较多：列表在固定高度内滚动，底部仍按设计稿渐隐 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 155px, transparent 163px);
   mask-image: linear-gradient(to bottom, #000 0, #000 155px, transparent 163px);
+}
+
+.chapter-list::-webkit-scrollbar {
+  display: none;
 }
 
 .chapter-item {

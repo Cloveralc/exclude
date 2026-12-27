@@ -1,13 +1,10 @@
 /**
  * 阅读卡：标题、署名、分隔线、章节标题与正文
- * - 设计稿仅展示第 1 章「序言」；切换章节时替换章节标题与正文，并更新右侧评论区章节标签。
- * - 第 1 章使用显式断行（lines），窄屏时行内仍可自然换行。
- * - 单字不成行（避孤字）：
- *   · 显式断行章节（桌面）：渲染前对每个段落做 balanceLines，末行若只剩单字（可带标点），
- *     从上一行末尾借字到末行（2 个实字起、且不以标点开头），段落总文字不变；
- *   · 自然换行段落（第 2–6 章，以及 ≤700px 时第 1 章）：排版后用 Range 逐字测量行盒，
- *     若末行实字（不含标点）少于 2 个，在最近的前一个实字前插入 <br data-widow> 把它带到末行；
- *     章节切换、字体就绪、宽度变化（ResizeObserver）时重算。
+ * - 正文来自整本小说解析出的分节数据（data/article.js → core/novel.js）：每节按自然段渲染为 <p>。
+ * - 章节标题：序号（chapter.no）+ 标题（chapter.headingTitle，可为空，如「49. 我们结婚吧」「5.」）。
+ * - 单字不成行（避孤字）：排版后用 Range 从段尾向前测量行盒（只量末行与上一行末尾，长章节也很快），
+ *   若末行实字（标点不计）少于 2 个，就在前一个实字前插入 <br data-widow> 把它带到末行；
+ *   章节切换、字体就绪、宽度变化（ResizeObserver）时清除旧断点并重算。
  */
 (function (TCO) {
   'use strict';
@@ -23,24 +20,6 @@
       if (!PUNCT.test(text.charAt(i))) count++;
     }
     return count;
-  }
-
-  /* 显式断行：末行若只剩单字，从上一行末尾借字（不改变段落总文字） */
-  function balanceLines(groups) {
-    return groups.map(function (lines) {
-      const out = lines.slice();
-      let guard = 0;
-      while (out.length > 1 && guard++ < 8) {
-        const lastIndex = out.length - 1;
-        const last = out[lastIndex];
-        if (nonPunctCount(last) >= 2 && !PUNCT.test(last.charAt(0))) break;
-        const prev = out[lastIndex - 1];
-        if (!prev) break;
-        out[lastIndex] = prev.slice(-1) + last;
-        out[lastIndex - 1] = prev.slice(0, -1);
-      }
-      return out;
-    });
   }
 
   TCO.components.article = function (slot) {
@@ -68,15 +47,6 @@
     const proseEl = slot.querySelector('[data-role="prose"]');
 
     function renderProse(chapter) {
-      if (Array.isArray(chapter.lines)) {
-        return balanceLines(chapter.lines)
-          .map(function (group) {
-            return '<p>' + group.map(function (line) {
-              return '<span class="prose__line">' + ui.esc(line) + '</span>';
-            }).join('') + '</p>';
-          })
-          .join('');
-      }
       return (chapter.paragraphs || [])
         .map(function (text) {
           return '<p>' + ui.esc(text) + '</p>';
@@ -84,43 +54,7 @@
         .join('');
     }
 
-    /* ---------- 单字不成行：自然换行段落的避孤字 ---------- */
-    function isExplicitLayout(p) {
-      const span = p.querySelector('.prose__line');
-      // 桌面显式断行（block）由 balanceLines 处理；≤700px 为 inline，参与自然换行测量
-      return !!span && window.getComputedStyle(span).display !== 'inline';
-    }
-
-    function collectChars(p) {
-      const chars = [];
-      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const text = node.textContent;
-        for (let i = 0; i < text.length; i++) {
-          const ch = text.charAt(i);
-          if (/\s/.test(ch)) continue;
-          const range = document.createRange();
-          range.setStart(node, i);
-          range.setEnd(node, i + 1);
-          const rect = range.getClientRects()[0];
-          if (!rect) continue;
-          chars.push({ node: node, index: i, ch: ch, top: rect.top });
-        }
-      }
-      return chars;
-    }
-
-    function groupLines(chars) {
-      const lines = [];
-      chars.forEach(function (c) {
-        const cur = lines[lines.length - 1];
-        if (!cur || Math.abs(c.top - cur.top) > 4) lines.push({ top: c.top, chars: [c] });
-        else cur.chars.push(c);
-      });
-      return lines;
-    }
-
+    /* ---------- 单字不成行：避孤字 ---------- */
     function clearWidowBreaks() {
       Array.prototype.forEach.call(proseEl.querySelectorAll('br[data-widow]'), function (br) {
         const parent = br.parentNode;
@@ -129,31 +63,80 @@
       });
     }
 
+    function textNodesOf(p) {
+      const nodes = [];
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) nodes.push(node);
+      return nodes;
+    }
+
+    function rectOfChar(node, index) {
+      const range = document.createRange();
+      range.setStart(node, index);
+      range.setEnd(node, index + 1);
+      const rect = range.getClientRects()[0];
+      return rect ? { left: rect.left, top: rect.top } : null;
+    }
+
+    /* 从段尾向前测量（不比较 top：标点 / 引号可能回退到其他字体，行盒顶边与汉字不同）：
+     * 1) 用「左边界是否继续向左」判断同一视觉行，收集末行文字；
+     * 2) 若末行实字（标点不计）少于 2 个，继续向前数实字，凑够 2 个时所在的实字即新末行起点。
+     * 返回 { multiLine, lastLine, cut }；cut 为 null 表示无需调整。 */
+    function scanTail(p) {
+      const nodes = textNodesOf(p);
+      let started = false;
+      let prevLeft = 0;
+      let lastLine = '';
+      let crossed = false;
+      let need = 0;
+
+      for (let n = nodes.length - 1; n >= 0; n--) {
+        const node = nodes[n];
+        const text = node.textContent;
+        for (let i = text.length - 1; i >= 0; i--) {
+          const ch = text.charAt(i);
+          if (/\s/.test(ch)) continue;
+          const rect = rectOfChar(node, i);
+          if (!rect) continue;
+          if (!started) {
+            started = true;
+            prevLeft = rect.left;
+            lastLine = ch;
+            continue;
+          }
+          if (!crossed && rect.left < prevLeft - 2) {
+            // 同一末行：向左回走时 left 逐个字符减小
+            prevLeft = rect.left;
+            lastLine = ch + lastLine;
+            continue;
+          }
+          if (!crossed) {
+            crossed = true;
+            need = Math.max(0, 2 - nonPunctCount(lastLine));
+            if (need === 0) return { multiLine: true, lastLine: lastLine, cut: null };
+          }
+          if (!PUNCT.test(ch)) {
+            need -= 1;
+            if (need <= 0) {
+              return { multiLine: true, lastLine: lastLine, cut: { node: node, index: i } };
+            }
+          }
+        }
+      }
+      return { multiLine: crossed, lastLine: lastLine, cut: null };
+    }
+
     function fitWidows() {
       clearWidowBreaks();
       Array.prototype.forEach.call(proseEl.querySelectorAll('p'), function (p) {
-        if (isExplicitLayout(p)) return;
-        for (let attempt = 0; attempt < 3; attempt++) {
-          const chars = collectChars(p);
-          if (chars.length < 2) return;
-          const lines = groupLines(chars);
-          if (lines.length < 2) return;
-          const lastChars = lines[lines.length - 1].chars;
-          const lastText = lastChars.map(function (c) { return c.ch; }).join('');
-          if (nonPunctCount(lastText) >= 2) return; // 末行已有至少 2 个实字
-          // 末行首字在整段字符序列里的下标；向前取最近的实字作为新末行起点（避免以标点开头）
-          const start = chars.indexOf(lastChars[0]);
-          let cut = start - 1;
-          while (cut > 0 && PUNCT.test(chars[cut].ch)) cut--;
-          if (cut < 0) return;
-          const target = chars[cut];
-          const br = document.createElement('br');
-          br.setAttribute('data-widow', '');
-          br.setAttribute('aria-hidden', 'true');
-          const after = target.node.splitText(target.index);
-          after.parentNode.insertBefore(br, after);
-          // 继续下一轮复测：若末行原本全是标点，再借一个实字
-        }
+        const tail = scanTail(p);
+        if (!tail.multiLine || !tail.cut) return;
+        const br = document.createElement('br');
+        br.setAttribute('data-widow', '');
+        br.setAttribute('aria-hidden', 'true');
+        const after = tail.cut.node.splitText(tail.cut.index);
+        after.parentNode.insertBefore(br, after);
       });
     }
 
@@ -184,8 +167,8 @@
       const index = TCO.state.chapterIndex;
       const chapter = data.chapters[index];
       if (!chapter) return;
-      noEl.textContent = chapter.no + '.';
-      titleEl.textContent = chapter.title;
+      noEl.textContent = chapter.no || '';
+      titleEl.textContent = chapter.headingTitle || '';
       proseEl.innerHTML = renderProse(chapter);
       fitWidows();
       TCO.bus.emit('article:change', { index: index, chapter: chapter });

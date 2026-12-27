@@ -219,7 +219,7 @@
 
     /* ---------- 章节切换时同步标题 ---------- */
     TCO.bus.on('article:change', function (payload) {
-      if (chapterEl && payload && payload.chapter) chapterEl.textContent = payload.chapter.title;
+      if (chapterEl && payload && payload.chapter) chapterEl.textContent = payload.chapter.label || payload.chapter.title || '';
     });
 
     renderMain();

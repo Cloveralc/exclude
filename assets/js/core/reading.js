@@ -14,7 +14,7 @@
   const CHARS_PER_MINUTE = 300;   // 中文默读估算速度（字/分钟），可按需调整
   const READ_THRESHOLD = 0.9995;  // 达到该进度视为读完当前章节
   const JUMP_OFFSET = 100;        // 切换章节后卡片顶部距视口顶部的距离（避开导航）
-  const STORAGE_KEY = 'tco:read-chapters';
+  const STORAGE_KEY = 'tco:read-chapters:v2'; // v2：分节改为整本小说解析结果
 
   let articleEl = null;
   let rafId = 0;
