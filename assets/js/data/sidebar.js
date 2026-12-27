@@ -1,0 +1,51 @@
+/**
+ * 侧栏数据：作品信息卡 + 封面图集
+ * 封面图 1 为设计稿内嵌原图按可视窗口（260 × 354）精确裁切；
+ * 图 2–5 为同一张原图的取景裁切（设计稿只内嵌了一张照片，其余 4 张为可替换的演示素材）。
+ */
+(function (TCO) {
+  'use strict';
+
+  TCO.data = TCO.data || {};
+
+  TCO.data.sidebar = {
+    contributor: { display: 'pickach...', full: 'Pickachu-Q', avatar: 'assets/images/avatar.jpg' },
+    branches: '6 分支',
+    favorites: 345,
+    publishDate: '2026/11/28'
+  };
+
+  TCO.data.covers = {
+    label: '封面',
+    title: '# 许其少年时',
+    altBase: '孩子在桌前写作业的侧脸',
+    slides: [
+      {
+        src: 'assets/images/cover-1.jpg',
+        source: 'assets/images/cover-source.jpg', // 设计稿原始嵌入图：主封面按 286×375 原比例裁切，保证与设计稿逐像素一致
+        alt: '孩子在木桌前低头写作业的侧脸，手里握着铅笔',
+        caption: '侧脸全貌'
+      },
+      {
+        src: 'assets/images/cover-2.jpg',
+        alt: '孩子低头写字的面部与头发特写',
+        caption: '低头特写'
+      },
+      {
+        src: 'assets/images/cover-3.jpg',
+        alt: '孩子握着铅笔在草稿纸上演算的瞬间',
+        caption: '握笔瞬间'
+      },
+      {
+        src: 'assets/images/cover-4.jpg',
+        alt: '写满算式的作业纸与铅笔笔尖特写',
+        caption: '纸上的算式'
+      },
+      {
+        src: 'assets/images/cover-5.jpg',
+        alt: '书桌一角，台灯下正在写作业的场景',
+        caption: '书桌一角'
+      }
+    ]
+  };
+})(window.TCO = window.TCO || {});

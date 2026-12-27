@@ -1,0 +1,37 @@
+/* =========================================================
+ * 字体来源与映射（均为设计稿指定字体，本地已安装，已转为 WOFF2）
+ * ---------------------------------------------------------
+ * 1. FZBoYaSong（方正博雅宋，文件 FZBYSK.TTF → FZBoYaSong.woff2）
+ *    用途：栏目标题、章节标题、信息卡、元信息、评论 UI 等。
+ * 2. FZYueKaiZhenS（方正悦楷真，文件 FZYUEKZJW-B.TTF → FZYueKaiZhenS-Bold.woff2）
+ *    用途：正文与评论正文（该字库仅 Bold 字重，按 700 声明）。
+ * 3. FZFW ZhuZi GuDianS LMC（方正 FW 珠子古典宋 LMC，文件 FZFWZhuZGDLMCJW.TTF）
+ *    用途：顶部导航的 Archive / Program / Academics / About / Log in。
+ *
+ * 回退策略：若字体文件加载失败，中文回退到系统宋体 / 楷体，英文回退到通用 serif。
+ * 字距、行高与 fallback 差异见 README.md「字体说明」。
+ * ========================================================= */
+
+@font-face {
+  font-family: "FZBoYaSong";
+  src: url("../fonts/FZBoYaSong.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZYueKaiZhenS";
+  src: url("../fonts/FZYueKaiZhenS-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZFW ZhuZi GuDianS LMC";
+  src: url("../fonts/FZFWZhuZiGuDianS-LMC.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>许其少年时 · tCo</title>
+  <meta name="description" content="tCo 作品《许其少年时》：序言与试读章节，附作品信息、封面图集与讨论串。">
+  <meta name="theme-color" content="#fdfdfd">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Design tokens & base -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+
+  <!-- Components -->
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/article.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/comments.css">
+  <link rel="stylesheet" href="assets/css/toast.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <noscript><p class="noscript">本页由前端组件渲染，请启用 JavaScript 以查看《许其少年时》完整内容。</p></noscript>
+
+  <!-- 内联图标精灵占位：由 core/icons.js 在启动时注入 symbols -->
+  <svg id="icon-sprite" class="icon-sprite" aria-hidden="true" focusable="false"></svg>
+
+  <div class="page">
+    <header class="site-nav" data-component="navbar"></header>
+
+    <main class="content-shell" id="main-content" tabindex="-1">
+      <div class="content-main">
+        <div data-component="work-head"></div>
+        <div data-component="article"></div>
+        <div data-component="comments"></div>
+      </div>
+
+      <aside class="sidebar" aria-label="作品信息与封面">
+        <div data-component="info-card"></div>
+        <div data-component="cover"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 全局反馈 -->
+  <div data-component="toast"></div>
+  <dialog class="modal" id="site-dialog" data-component="dialog"></dialog>
+  <div data-component="gallery"></div>
+
+  <!-- 核心工具 -->
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+
+  <!-- 数据 -->
+  <script src="assets/js/data/navigation.js"></script>
+  <script src="assets/js/data/article.js"></script>
+  <script src="assets/js/data/sidebar.js"></script>
+  <script src="assets/js/data/comments.js"></script>
+
+  <!-- 组件 -->
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/dialog.js"></script>
+  <script src="assets/js/components/navbar.js"></script>
+  <script src="assets/js/components/page-header.js"></script>
+  <script src="assets/js/components/article.js"></script>
+  <script src="assets/js/components/info-card.js"></script>
+  <script src="assets/js/components/cover.js"></script>
+  <script src="assets/js/components/gallery.js"></script>
+  <script src="assets/js/components/comments.js"></script>
+
+  <!-- 启动 -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

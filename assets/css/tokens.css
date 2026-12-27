@@ -1,0 +1,211 @@
+/* =========================================================
+ * Design Tokens
+ * 所有色值、字号、圆角、阴影与全局间距集中在此；组件内部只引用变量。
+ * 色值来自 Figma 导出 SVG（Desktop - 6 (1).svg，1920 × 1164）。
+ * ========================================================= */
+
+:root {
+  /* ---------- 原始色板（Palette） ---------- */
+  --c-white: #ffffff;
+  --c-surface: #fdfdfd;          /* 卡片 / 导航底色 */
+  --c-ink-900: #3a3a3a;          /* 作品标题 */
+  --c-ink-800: #414141;          /* 正文 */
+  --c-ink-500: #988b84;          /* 信息卡标签、占位符、评论作者 */
+  --c-ink-400: #ada29d;          /* 图标、评论日期、操作按钮 */
+  --c-taupe-700: #94847b;        /* 封面说明 */
+  --c-taupe-600: #ae9283;        /* 章节标题、元信息文字、评论区标题 */
+  --c-taupe-500: #bba497;        /* 元信息图标 */
+  --c-apricot-700: #ce9679;      /* 封面作品名、激活态 */
+  --c-apricot-600: #dab39e;      /* 导航描边 */
+  --c-apricot-500: #d5b19e;      /* 导航文字 / 图标 */
+  --c-apricot-400: #e5bfab;      /* 四叶草、翻页按钮、封面箭头 */
+  --c-line: #e5d3cb;             /* 卡片描边、分隔线 */
+  --c-overlay: #503e36;          /* 图片计数胶囊、Toast 底色 */
+  --c-danger: #a8433a;           /* 表单错误 */
+  --c-focus: #7a4630;            /* 键盘焦点环（对浅底 ≥ 4.5:1） */
+
+  /* ---------- 语义色（Semantic） ---------- */
+  --color-canvas: var(--c-white);
+  --color-surface: var(--c-surface);
+  --color-text-strong: var(--c-ink-900);
+  --color-text-body: var(--c-ink-800);
+  --color-text-muted: var(--c-ink-500);
+  --color-text-soft: var(--c-ink-400);
+  --color-text-meta: var(--c-taupe-600);
+  --color-text-caption: var(--c-taupe-700);
+  --color-text-accent: var(--c-apricot-700);
+  --color-nav: var(--c-apricot-500);
+  --color-nav-hover: #a57456;
+  --color-accent-soft: var(--c-apricot-400);
+  --color-accent-line: var(--c-apricot-600);
+  --color-border: var(--c-line);
+  --color-icon: var(--c-ink-400);
+  --color-icon-meta: var(--c-taupe-500);
+  --color-icon-muted: var(--c-taupe-600);
+  --color-focus: var(--c-focus);
+  --color-selection: rgba(229, 191, 171, 0.5);
+  --color-primary-hover: #3e2f29;
+  --color-danger-ring: rgba(168, 67, 58, 0.16);
+  --color-image-ring: rgba(253, 253, 253, 0.82);
+  --color-image-hover: rgba(80, 62, 54, 0.36);
+  --color-hover-bg: rgba(229, 191, 171, 0.16);
+  --color-press-bg: rgba(229, 191, 171, 0.28);
+  --color-backdrop: rgba(58, 46, 40, 0.42);
+  --color-image-badge: rgba(80, 62, 54, 0.4);
+  --color-toast-bg: var(--c-overlay);
+  --color-toast-text: var(--c-surface);
+  --color-danger: var(--c-danger);
+  --color-success-bg: #f6efe9;
+
+  /* 导航浮层（滚动后的毛玻璃胶囊与顶部模糊带） */
+  --color-nav-glass: rgba(253, 253, 253, 0.72);
+  --color-nav-veil: rgba(253, 253, 253, 0.88);
+  --color-nav-veil-soft: rgba(253, 253, 253, 0.55);
+  --color-nav-veil-clear: rgba(253, 253, 253, 0);
+
+  /* ---------- 字体（Typography） ---------- */
+  --font-song: "FZBoYaSong", "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  --font-kai: "FZYueKaiZhenS", "Kaiti SC", "STKaiti", "KaiTi", "FZBoYaSong", serif;
+  --font-nav: "FZFW ZhuZi GuDianS LMC", "FZBoYaSong", "Songti SC", serif;
+
+  --fs-base: 16px;
+  --fs-hero: 36px;               /* 作品大标题 */
+  --fs-section: 32px;            /* 章节标题 / 评论标题 */
+  --fs-body: 20.4px;             /* 正文（设计稿实测 20.4px） */
+  --fs-lead: 20px;               /* 评论正文、输入框、用户名 */
+  --fs-label: 18px;              /* 信息卡 */
+  --fs-ui: 16px;                 /* 元信息、封面说明 */
+  --fs-nav: 20px;                /* 导航英文 */
+  --fs-badge: 15px;              /* 图片计数 1/5 */
+  --fs-lead-sm: 18px;          /* 弹层正文 / 图注 */
+  --fs-detail: 15px;           /* 弹层辅助信息、Toast */
+  --fs-sm: 14px;
+  --fs-caption: 13px;          /* eyebrow、错误提示、脚注 */
+  --fs-xs: 12px;
+  --fs-emoji: 19px;
+  --fs-title-md: 30px;         /* 弹窗标题 */
+  --fs-title-sm: 26px;         /* 小屏弹窗标题 */
+  --fs-title-xs: 24px;         /* 320 窄屏标题 */
+  --fs-mobile-hero: 26px;
+  --fs-mobile-section: 28px;
+  --fs-mobile-lead: 18px;
+  --fs-mobile-body: 18.5px;
+  --lh-mobile-body: 31px;
+
+  --lh-tight: 1.1;
+  --lh-title: 48px;
+  --lh-section: 40px;
+  --lh-body: 30px;
+  --lh-ui: 20px;
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  /* ---------- 间距（Spacing） ---------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  /* ---------- 圆角（Radius） ---------- */
+  --radius-emoji: 2px;
+  --radius-xs: 8px;
+  --radius-thumb: 10px;
+  --radius-sm: 12px;
+  --radius-field: 14px;
+  --radius-md: 16px;
+  --radius-drawer-item: 18px;
+  --radius-drawer: 28px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* ---------- 描边与阴影（Elevation） ---------- */
+  --stroke-card: 1px;             /* 设计稿 2px 居中描边经 Figma 遮罩后，画面可见 1px */
+  --stroke-ui: 1px;
+  --shadow-ring: inset 0 0 0 var(--stroke-card) var(--color-border);
+  --shadow-ring-accent: inset 0 0 0 var(--stroke-card) var(--color-accent-line);
+  --shadow-focus: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-focus);
+  --shadow-float: 0 12px 32px rgba(80, 62, 54, 0.14);
+  --shadow-modal: 0 24px 72px rgba(58, 46, 40, 0.22);
+  --shadow-card-hover: 0 10px 28px rgba(122, 90, 72, 0.1);
+  --shadow-nav-float: 0 12px 32px rgba(80, 62, 54, 0.12);
+
+  /* ---------- 布局尺寸（Layout） ---------- */
+  --layout-max: 1920px;
+  --layout-nav-width: 1596px;
+  --layout-nav-height: 60px;
+  --layout-nav-top: 34px;
+  --layout-shell-width: 1273px;
+  --layout-grid-columns: 12;      /* 宽屏 12 栏栅格 */
+  --layout-main-span: 9;          /* 主栏跨 9 栏（9 栏 + 8 沟 + 侧栏 3 栏 + 2 沟 = 12 栏） */
+  --layout-sidebar-span: 3;       /* 侧栏跨 3 栏 */
+  --layout-main-width: 950px;     /* 12 栏下 9 栏的实测宽度（约 949.75） */
+  --layout-sidebar-width: 303px;  /* 12 栏下 3 栏的实测宽度（约 303.25） */
+  --layout-column-gap: 20px;      /* 栏间距（gutter） */
+  --layout-shell-top: 113px;      /* 导航底 94 → 内容顶 207 */
+  --layout-gutter: 32px;
+  --layout-scroll-tail: 900px;    /* 首屏之下的留白，便于测试导航收起 / 展开等滚动交互 */
+
+  /* 导航浮层 */
+  --nav-capsule-collapsed: 132px; /* 胶囊收起时的长度 */
+  --nav-blur-glass: 18px;         /* 胶囊自身背景模糊半径 */
+  --nav-blur-band: 22px;          /* 导航所在顶部背景模糊半径 */
+  --nav-blur-tail: 26px;          /* 顶部模糊带向下衰减的余量 */
+  --nav-saturate: 1.35;
+  --nav-reveal-content-delay: 300ms; /* 展开：等胶囊铺到内容宽度后再淡入文字，避免 Log in 等被裁切 */
+  --nav-collapse-delay: 100ms;       /* 收起：先淡出内容，再让胶囊缩回短胶囊 */
+  --nav-hide-slide-delay: 260ms;     /* 收起：缩回短胶囊后再上移离场（逆序动画） */
+
+  /* 组件尺寸 */
+  --size-control: 48px;
+  --size-icon-btn: 48px;
+  --size-article-h: 510px;
+  --size-comment-card-h: 201px;
+
+  /* ---------- 动效（Motion） ---------- */
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --duration-nav: 560ms;          /* 导航胶囊展开 / 收起时长 */
+  --duration-nav-hide: 320ms;     /* 收起时短胶囊上移离场的时长 */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);   /* 类 iOS 胶囊：快速起步、柔和落位 */
+
+  /* ---------- 层级（Z-index） ---------- */
+  --z-base: 1;
+  --z-stack: 3;
+  --z-nav: 40;
+  --z-toast: 120;
+  --z-modal: 200;
+}
+
+/* 高对比度色板：系统开启「增强对比度」时自动把浅色文字 / 描边整体压深（不做页面内切换选项） */
+@media (prefers-contrast: more) {
+  :root {
+    --c-ink-500: #6e5e55;
+    --c-ink-400: #6b5b52;
+    --c-taupe-700: #65534b;
+    --c-taupe-600: #765342;
+    --c-taupe-500: #765342;
+    --c-apricot-700: #8c5237;
+    --c-apricot-600: #8a5a43;
+    --c-apricot-500: #87573f;
+    --c-apricot-400: #96654d;
+    --c-line: #c49f8d;
+    --c-focus: #5f3422;
+    --color-hover-bg: rgba(138, 90, 67, 0.14);
+    --color-press-bg: rgba(138, 90, 67, 0.24);
+    --color-nav-hover: #5f3a28;
+  }
+}

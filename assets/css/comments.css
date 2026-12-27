@@ -1,0 +1,459 @@
+/* =========================================================
+ * 评论区
+ * 标题 y≈832，输入条 y=889（437 × 54），评论卡叠层 y=963（580 × 201）
+ * 叠层：前卡 x=326，背卡依次右移 12 / 24，仅露出右侧圆角边
+ * ========================================================= */
+
+.comments {
+  position: relative;
+  margin-top: 35px;
+  color: var(--color-text-meta);
+}
+
+/* ---------- 标题行 ---------- */
+.comments__head {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+
+.comments__icon {
+  width: 25px;
+  height: 23.75px;
+  color: var(--color-text-meta);
+}
+
+.comments__title,
+.comments__chapter {
+  color: var(--color-text-meta);
+  font-family: var(--font-song);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-regular);
+  line-height: 54px;
+  letter-spacing: 0;
+}
+
+.comments__title {
+  margin-left: 15.6px;
+}
+
+.comments__chapter {
+  margin-left: 35.6px;
+  letter-spacing: -0.25px;
+}
+
+/* ---------- 输入条 ---------- */
+.comment-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 54px;
+  margin-top: 14px;
+  padding-left: 2px;
+}
+
+.comment-form__avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-circle);
+  object-fit: cover;
+  background: var(--color-success-bg);
+}
+
+.comment-form__pill {
+  display: flex;
+  align-items: center;
+  width: 437px;
+  height: 54px;
+  padding: 0 14px 0 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-ring);
+  transition: box-shadow var(--duration-fast) linear;
+}
+
+.comment-form__pill:focus-within {
+  box-shadow: var(--shadow-ring), 0 0 0 3px var(--color-focus);
+}
+
+.comment-form__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 54px;
+  padding: 1.5px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-body);
+  font-family: var(--font-song);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-regular);
+  line-height: normal;
+  outline: none;
+}
+
+.comment-form__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.comment-form__input:focus-visible {
+  outline: none;
+}
+
+.comment-form__btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  color: var(--color-icon);
+  transition: background var(--duration-fast) linear, color var(--duration-fast) linear,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.comment-form__btn--more .icon {
+  width: 3.5px;
+  height: 15.5px;
+}
+
+.comment-form__btn--send {
+  width: 36px;
+  height: 36px;
+  margin-left: 2px;
+}
+
+.comment-form__btn--send .icon {
+  width: 19.5px;
+  height: 19.5px;
+}
+
+.comment-form__btn:hover:not(:disabled) {
+  background: var(--color-hover-bg);
+  color: var(--color-text-accent);
+}
+
+.comment-form__btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.comment-form__btn--send:not(:disabled) {
+  color: var(--color-text-meta);
+}
+
+.comment-form__btn--send:disabled {
+  color: var(--color-icon);
+  cursor: not-allowed;
+}
+
+/* ---------- 表情面板 ---------- */
+.emoji-popover {
+  position: absolute;
+  left: 301px;
+  top: 59px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 228px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-ring), var(--shadow-float);
+  animation: emoji-pop-in var(--duration-fast) var(--ease-out) both;
+}
+
+.emoji-popover__btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-circle);
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: var(--fs-lead);
+  line-height: 1;
+  transition: background var(--duration-fast) linear, transform var(--duration-fast) var(--ease-out);
+}
+
+.emoji-popover__btn:hover {
+  background: var(--color-hover-bg);
+  transform: scale(1.08);
+}
+
+@keyframes emoji-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 评论叠层 ---------- */
+.comment-deck {
+  position: relative;
+  width: 604px;
+  height: var(--size-comment-card-h);
+  margin-top: 20px;
+  margin-left: 2px;
+}
+
+.comment-card {
+  position: absolute;
+  top: 0;
+  width: 580px;
+  height: var(--size-comment-card-h);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-ring);
+}
+
+.comment-card--far {
+  left: 24px;
+  z-index: 1;
+}
+
+.comment-card--near {
+  left: 12px;
+  z-index: 2;
+}
+
+.comment-card--front {
+  left: 0;
+  z-index: 3;
+}
+
+/* 右侧露出的 24px 背卡区域：点击查看下一条评论 */
+.comment-deck__next {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  width: 24px;
+  height: 100%;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  cursor: pointer;
+}
+
+.comment-deck__next:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- 评论头部 ---------- */
+.comment__head {
+  position: absolute;
+  left: 30px;
+  right: 18px;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.comment__avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  object-fit: cover;
+  background: var(--color-success-bg);
+}
+
+.comment__author {
+  margin-left: 13.4px;
+  letter-spacing: -0.19px;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-song);
+  font-size: var(--fs-lead);
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.comment__actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.comment__like-count {
+  min-width: 31px;
+  margin-right: 4px;
+  color: var(--color-text-muted);
+  font-family: var(--font-song);
+  font-size: var(--fs-lead);
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.comment__icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  color: var(--color-icon);
+  transition: background var(--duration-fast) linear, color var(--duration-fast) linear,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.comment__icon-btn:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text-accent);
+}
+
+.comment__icon-btn:active {
+  transform: scale(0.92);
+}
+
+.comment__like .icon {
+  position: relative;
+  top: -0.5px;
+  width: 20px;
+  height: 19.15px;
+}
+
+.comment__like-active {
+  display: none;
+}
+
+.comment__like[aria-pressed="true"] {
+  color: var(--color-text-accent);
+}
+
+.comment__like[aria-pressed="true"] .comment__like-idle {
+  display: none;
+}
+
+.comment__like[aria-pressed="true"] .comment__like-active {
+  display: block;
+}
+
+.comment__kebab .icon {
+  position: relative;
+  top: -0.5px;
+  width: 3.5px;
+  height: 15.5px;
+}
+
+/* ---------- 评论正文 ---------- */
+.comment__body {
+  position: absolute;
+  left: 76.2px;
+  top: 89.35px;
+  max-width: 466px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-body);
+  font-family: var(--font-song);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-regular);
+  line-height: 30px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.comment__emoji {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 0;
+  border-radius: var(--radius-emoji);
+  vertical-align: -7px;
+}
+
+.comment__emoji-text {
+  display: inline-block;
+  margin-left: 3px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: var(--fs-emoji);
+  line-height: 1;
+  vertical-align: -3px;
+}
+
+/* ---------- 评论底部 ---------- */
+.comment__foot {
+  position: absolute;
+  left: 30px;
+  right: 25.5px;
+  bottom: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 21px;
+  color: var(--color-icon);
+}
+
+.comment__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 12.6px;
+  color: var(--color-icon);
+  font-family: var(--font-song);
+  font-size: var(--fs-label);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.comment__date-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.comment__date-icon {
+  position: relative;
+  top: -1px;
+}
+
+.comment__date > span {
+  position: relative;
+  top: -1px;
+}
+
+.comment__reply {
+  transform: translateY(1px);
+}
+
+.comment__reply .icon {
+  width: 21px;
+  height: 21px;
+}
+
+/* ---------- 评论更多菜单 ---------- */
+.comment__menu {
+  position: absolute;
+  top: 56px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 136px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-ring), var(--shadow-float);
+  animation: emoji-pop-in var(--duration-fast) var(--ease-out) both;
+}
+
+.comment__menu-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-thumb);
+  color: var(--color-text-body);
+  font-family: var(--font-song);
+  font-size: var(--fs-ui);
+  line-height: 20px;
+  text-align: left;
+  transition: background var(--duration-fast) linear, color var(--duration-fast) linear;
+}
+
+.comment__menu-item:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text-strong);
+}
+
+.comment__menu-item:focus-visible {
+  outline-offset: -2px;
+}
